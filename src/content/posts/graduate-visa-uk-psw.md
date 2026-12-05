@@ -102,7 +102,7 @@ The same Budget also promised to open the **High Potential Individual (HPI) visa
 
 **Does the Graduate visa count towards ILR?** Not under the new Earned Settlement rules. Time on Student and Graduate visas won't count, and the 10-year Long Residence route, where it once did, is closing. See [ILR new rules](/ilr-new-rules-uk/).
 
-Related: [UK student visa from Nepal](/uk-student-visa-nepal/) (fees, funds, dependants) · [ILR new rules in the UK](/ilr-new-rules-uk/)
+Related: [UK student visa from Nepal](/uk-student-visa-nepal/) (fees, funds, dependants) · [ILR new rules in the UK](/ilr-new-rules-uk/) · [Buckinghamshire New University licence revoked](/buckinghamshire-new-university-licence-revoked/) (no Graduate visa if your university loses its licence)
 
 ---
 

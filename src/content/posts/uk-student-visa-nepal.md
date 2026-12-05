@@ -65,7 +65,7 @@ Add the TB test, translations and courier costs on top. And to send tuition or l
 
 ## 4. UK student visa requirements for Nepalese students
 
-- **A CAS** (Confirmation of Acceptance for Studies) from a licensed university or college.
+- **A CAS** (Confirmation of Acceptance for Studies) from a licensed university or college. Check the university before you pay a deposit: [UK universities under action plan](/uk-universities-action-plan-list/).
 - **The money** in your account for 28 days, as explained above.
 - **English at CEFR level B2** for a degree-level course (B1 below degree level), shown through an approved test or your university's own assessment, depending on your sponsor ([gov.uk: knowledge of English](https://www.gov.uk/student-visa/knowledge-of-english)).
 - **A TB test certificate.** Nepal is on the list of countries whose nationals need one for visas over 6 months ([gov.uk: TB test](https://www.gov.uk/tb-test-visa/countries-where-you-need-a-tb-test-to-enter-the-uk)). It's valid for **6 months** from your chest X-ray and must come from an approved clinic in Nepal.
