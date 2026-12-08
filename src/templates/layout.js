@@ -179,6 +179,7 @@ function footer() {
         <li><a href="/tools/preeti-to-unicode/">Preeti to Unicode</a></li>
         <li><a href="/tools/nepali-keyboard/">Nepali keyboard</a></li>
         <li><a href="/tools/nepali-date-converter/">Nepali date converter</a></li>
+        <li><a href="/tools/age-calculator/">Age calculator</a></li>
         <li><a href="/tools/dv-photo-tool/">DV lottery photo tool</a></li>
         <li><a href="/tools/python-compiler/">Online Python compiler</a></li>
         <li><a href="/tools/java-compiler/">Online Java compiler</a></li>

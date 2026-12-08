@@ -36,6 +36,13 @@ export const TOOLS = [
     sample: ['2083/07/15', '1 Nov 2026'],
   },
   {
+    slug: 'age-calculator',
+    name: 'Age Calculator',
+    short: 'Exact age in years, months and days',
+    blurb: 'Your exact age, total days lived and next birthday, for anyone, anywhere. Enter your birth date in AD or Nepali BS.',
+    sample: ['1 Jan 2000', '26 y 11 m'],
+  },
+  {
     slug: 'dv-photo-tool',
     name: 'DV Lottery Photo Tool',
     short: 'Check and crop your EDV photo: 600×600, under 240 kB',
@@ -306,6 +313,69 @@ export function renderKeyboard(version) {
   })(version);
 }
 
+export function renderAge(version) {
+  const t = toolBySlug('age-calculator');
+  const years = [];
+  for (let y = BS_MIN_YEAR; y <= BS_MAX_YEAR; y++) years.push(y);
+  const toolHtml = `<div class="tool age-tool" id="age-tool">
+  <div class="seg seg-lg" role="radiogroup" aria-label="Date of birth calendar">
+    <button type="button" role="radio" aria-checked="true" data-cal="ad">Born (AD / English date)</button>
+    <button type="button" role="radio" aria-checked="false" data-cal="bs">Born (BS / Nepali date)</button>
+  </div>
+  <div class="age-inputs">
+    <label class="age-ad">Date of birth<input type="date" id="age-dob" min="1900-01-01"></label>
+    <div class="age-bs bs-selects" hidden>
+      <label>Year (BS)<select id="age-bs-y">${years.map((y) => `<option value="${y}">${y}</option>`).join('')}</select></label>
+      <label>Month<select id="age-bs-m">${BS_MONTHS_EN.map((m, i) => `<option value="${i + 1}">${i + 1} · ${m}</option>`).join('')}</select></label>
+      <label>Day<select id="age-bs-d"></select></label>
+    </div>
+    <label>Age on<input type="date" id="age-on"></label>
+  </div>
+  <div class="age-result" id="age-result" aria-live="polite">
+    <p class="age-big"><span id="age-y">–</span><small>years</small> <span id="age-m">–</span><small>months</small> <span id="age-d">–</span><small>days</small></p>
+    <div class="age-stats">
+      <div><b id="age-total-months">–</b><span>months</span></div>
+      <div><b id="age-total-weeks">–</b><span>weeks</span></div>
+      <div><b id="age-total-days">–</b><span>days</span></div>
+    </div>
+    <ul class="age-facts">
+      <li id="age-born"></li>
+      <li id="age-next"></li>
+      <li id="age-bs-born"></li>
+      <li id="age-bs-next"></li>
+    </ul>
+  </div>
+</div>`;
+
+  const explainer = `<h2>How the age is calculated</h2>
+<p>Your age is counted in <strong>whole calendar months</strong> from your date of birth, then the days left over, the same way people count birthdays. “Age on” starts at today’s date on <em>your</em> device, and you can change it to find your age on an exam date, a visa deadline or any other day.</p>
+<ul>
+<li><strong>Short months:</strong> if your birth day doesn’t exist in a month (for example the 31st), the last day of that month counts. Born on 31 January? On 1 March you are 1 month and 1 day older.</li>
+<li><strong>Born on 29 February?</strong> In years without a 29 February, this calculator counts your birthday on 28 February.</li>
+<li><strong>Nepali (BS) dates:</strong> choose “Born (BS)” to enter a Bikram Sambat date of birth, as on a Nepali citizenship certificate. The tool also shows when your next Nepali-calendar birthday falls, which moves in the English calendar every year.</li>
+</ul>
+<p>Need to convert a single date between BS and AD? Use the <a href="/tools/nepali-date-converter/">Nepali date converter</a>.</p>`;
+
+  const faqs = [
+    { q: 'How do I calculate my exact age?', a: 'Enter your date of birth. The calculator shows your age in years, months and days as of today, plus the total months, weeks and days you have lived.' },
+    { q: 'Can I calculate my age on a specific date?', a: 'Yes. Change the “Age on” date to any day, such as the cut-off date in an application form, to see exactly how old you will be (or were) on that day.' },
+    { q: 'Can I enter my date of birth in Nepali (BS)?', a: 'Yes. Choose “Born (BS / Nepali date)” and pick the year, month and day from your citizenship certificate or birth registration. Dates from 2000 to 2090 BS are supported.' },
+    { q: 'How are birthdays on 29 February handled?', a: 'In years without a 29 February, the calculator treats 28 February as your birthday. Some countries use 1 March for legal purposes, so check if it matters for an official form.' },
+    { q: 'Is my date of birth stored anywhere?', a: 'No. The calculation runs on your device and nothing is sent or saved.' },
+  ];
+
+  return toolPage({
+    t,
+    title: `Age Calculator Nepali (BS & AD): Exact Age by Date of Birth | ${site.name}`,
+    description: 'Nepali age calculator: your exact age in years, months and days from your date of birth in BS or AD, plus total days lived and your next birthday. Free.',
+    lead: 'Your exact age in years, months and days, how many days you have lived, and when your next birthday is. For everyone, in AD or Nepali BS.',
+    toolHtml,
+    explainer,
+    faqs,
+    script: '/assets/js/tool-age.js',
+  })(version);
+}
+
 export function renderDate(version) {
   const t = toolBySlug('nepali-date-converter');
   const years = [];
@@ -521,7 +591,7 @@ export function renderToolsHub(version) {
     crumbs,
     eyebrow: 'Free tools',
     title: 'Free tools that just work',
-    lead: 'Type Nepali with an English keyboard or the familiar Preeti layout, convert Preeti to Unicode, convert Nepali dates, check and crop your DV lottery photo, and run Python and Java code. Free, fast and private: everything runs in your browser.',
+    lead: 'Type Nepali with an English keyboard or the familiar Preeti layout, convert Preeti to Unicode, convert Nepali dates, work out your exact age, check and crop your DV lottery photo, and run Python and Java code. Free, fast and private: everything runs in your browser.',
   })}
 <section class="wrap">
   <div class="tool-cards">
@@ -539,7 +609,7 @@ export function renderToolsHub(version) {
 </section>`;
   return layout({
     title: `Free Tools: Nepali Typing, Date Converter, Python & Java Compiler | ${site.name}`,
-    description: 'Free tools: Nepali typing, Preeti to Unicode converter, Nepali keyboard, Nepali date converter, DV lottery photo tool, and online Python and Java compilers.',
+    description: 'Free tools: Nepali typing, Preeti to Unicode, Nepali keyboard, date converter, age calculator, DV photo tool, and online Python and Java compilers.',
     path: '/tools/',
     body,
     version,

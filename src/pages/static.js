@@ -26,7 +26,7 @@ export function renderAbout(version) {
     html: `<figure class="about-photo"><img src="/images/manojkumarthapa.webp" alt="Manoj Kumar Thapa" width="440" height="519" decoding="async"><figcaption>${esc(site.author.name)}<span>${esc(site.author.role)}, ${esc(site.author.location)}</span></figcaption></figure>
 <p>Hamropedia (<span lang="ne">हाम्रो</span>, “our”, + encyclopedia) started in ${site.established} as a small blog for Nepali students. It is now a hand-built site with three jobs:</p>
 <ul>
-<li><strong>Free tools</strong> that people actually search for every day: <a href="/tools/english-to-nepali/">English to Nepali typing</a>, a <a href="/tools/preeti-to-unicode/">Preeti to Unicode converter</a>, a <a href="/tools/nepali-keyboard/">Nepali keyboard</a>, a <a href="/tools/nepali-date-converter/">Nepali date converter</a> and a <a href="/tools/dv-photo-tool/">DV lottery photo tool</a>.</li>
+<li><strong>Free tools</strong> that people actually search for every day: <a href="/tools/english-to-nepali/">English to Nepali typing</a>, a <a href="/tools/preeti-to-unicode/">Preeti to Unicode converter</a>, a <a href="/tools/nepali-keyboard/">Nepali keyboard</a>, a <a href="/tools/nepali-date-converter/">Nepali date converter</a>, an <a href="/tools/age-calculator/">age calculator</a> and a <a href="/tools/dv-photo-tool/">DV lottery photo tool</a>.</li>
 <li><strong>Learning</strong>: articles on <a href="/category/ai/">AI and machine learning</a>. The free courses (ML foundations, SQL and system design) are on <a href="${learningPath.url}" target="_blank" rel="noopener">${esc(learningPath.name)}</a>, a separate learning site.</li>
 <li><strong>Guides and news</strong>: <a href="/category/study-abroad/">study-abroad guides</a> (NOC, WES, UK visas) and <a href="/news/">Nepal news explainers</a>, each linked to its sources.</li>
 </ul>
@@ -106,7 +106,7 @@ export function renderPrivacy(version) {
 <ul>
 <li><strong>No accounts.</strong> You can read everything without signing up, and we don’t ask for your name or email.</li>
 <li><strong>If you email us,</strong> we receive the information you choose to send and use it only to reply.</li>
-<li><strong>The tools</strong> (typing, Nepali keyboard, date converter, photo tool, Python and Java compilers) run in your browser. The text, dates, photos and code you enter are not sent to us.</li>
+<li><strong>The tools</strong> (typing, Nepali keyboard, date converter, age calculator, photo tool, Python and Java compilers) run in your browser. The text, dates, photos and code you enter are not sent to us.</li>
 <li><strong>The compilers</strong> download the software that runs your code from two outside services, which receive your IP address when the files download: Python (Pyodide) and its libraries from the jsDelivr network (<a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener">jsDelivr privacy policy</a>), and Java (CheerpJ) from Leaning Technologies (<a href="https://cheerpj.com/" target="_blank" rel="noopener">cheerpj.com</a>). A Python package that is not built in is downloaded from PyPI, the Python package index. Your code itself is not sent to any of them.</li>
 <li><strong>Hosting:</strong> the site is hosted on GitHub Pages. GitHub may log technical information such as your IP address to run and secure the service; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</li>
 <li><strong>Fonts:</strong> fonts are loaded from Google Fonts, which receives your IP address when the font files download; see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>.</li>
@@ -189,6 +189,7 @@ export function render404(version) {
   <ul class="nf-links">
     <li><a href="/tools/english-to-nepali/">English to Nepali typing</a></li>
     <li><a href="/tools/nepali-date-converter/">Nepali date converter</a></li>
+    <li><a href="/tools/age-calculator/">Age calculator</a></li>
     <li><a href="/tools/preeti-to-unicode/">Preeti to Unicode converter</a></li>
     <li><a href="/tools/nepali-keyboard/">Nepali keyboard</a></li>
     <li><a href="/tools/dv-photo-tool/">DV lottery photo tool</a></li>

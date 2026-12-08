@@ -28,6 +28,7 @@ engines drop them.
   [Nepali keyboard](https://hamropedia.com/tools/nepali-keyboard/),
   [Preeti to Unicode converter](https://hamropedia.com/tools/preeti-to-unicode/),
   [Nepali date converter](https://hamropedia.com/tools/nepali-date-converter/) (BS ↔ AD),
+  [age calculator](https://hamropedia.com/tools/age-calculator/) (BS and AD),
   [DV lottery photo tool](https://hamropedia.com/tools/dv-photo-tool/),
   [online Python compiler](https://hamropedia.com/tools/python-compiler/) (input, NumPy, pandas, Matplotlib, turtle) and
   [online Java compiler](https://hamropedia.com/tools/java-compiler/) (Java 21, Scanner input, suggestions).

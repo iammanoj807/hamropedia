@@ -51,7 +51,6 @@ const REMOVED_URLS = [
   '/a-guide-to-the-top-5-programming-languages-to-learn-in-2025/',
   '/devin-the-worlds-first-ai-software-engineer-who-never-sleeps/',
   '/coding-for-beginners-the-complete-roadmap-for-nepali-students-in-2025/',
-  '/tools/age-calculator/',
   '/tools/passport-size-photo-maker/',
   '/nepal-national-ai-policy-2082-explained/',
   '/ne/nepal-national-ai-policy-2082-explained/',

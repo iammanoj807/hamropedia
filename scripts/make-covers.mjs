@@ -133,6 +133,7 @@ const tools = {
   'preeti-to-unicode': 'Preeti to Unicode converter, and Unicode to Preeti',
   'nepali-keyboard': 'Nepali keyboard: Preeti layout and Romanized',
   'nepali-date-converter': 'Nepali date converter: BS to AD, with calendar',
+  'age-calculator': 'Age calculator: exact age in years, months and days',
   'dv-photo-tool': 'DV photo checker and editor: 600×600 under 240 kB',
   'python-compiler': 'Online Python compiler: input, NumPy, turtle',
   'java-compiler': 'Online Java compiler: Java 21, Scanner input',
