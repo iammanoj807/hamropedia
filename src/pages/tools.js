@@ -43,10 +43,26 @@ export const TOOLS = [
     sample: ['4032×3024', '600×600'],
     latin: true,
   },
+  {
+    slug: 'python-compiler',
+    name: 'Online Python Compiler',
+    short: 'Run Python with input, NumPy and turtle',
+    blurb: 'Write and run Python 3 in your browser: type input while it runs, use NumPy, pandas and Matplotlib, draw with turtle and replay your code step by step.',
+    sample: ['print(2 ** 10)', '1024'],
+    latin: true,
+  },
+  {
+    slug: 'java-compiler',
+    name: 'Online Java Compiler',
+    short: 'Compile and run Java 21 with Scanner input',
+    blurb: 'Compile and run Java in your browser: Scanner input, code suggestions with auto import, several files, and Java 21, 25, 17 or 11.',
+    sample: ['System.out.println(7 * 6);', '42'],
+    latin: true,
+  },
 ];
 
 const toolPath = (slug) => `/tools/${slug}/`;
-const toolBySlug = (slug) => TOOLS.find((t) => t.slug === slug);
+export const toolBySlug = (slug) => TOOLS.find((t) => t.slug === slug);
 
 function related(current) {
   return `<section class="related-tools" aria-labelledby="rt-h">
@@ -57,7 +73,7 @@ function related(current) {
 </section>`;
 }
 
-function toolPage({ t, h1, title, description, lead, toolHtml, explainer, faqs, script }) {
+export function toolPage({ t, h1, title, description, lead, toolHtml, explainer, faqs, script }) {
   const crumbs = [
     { name: 'Home', path: '/' },
     { name: 'Tools', path: '/tools/' },
@@ -505,7 +521,7 @@ export function renderToolsHub(version) {
     crumbs,
     eyebrow: 'Free tools',
     title: 'Free tools that just work',
-    lead: 'Type Nepali with an English keyboard or the familiar Preeti layout, convert Preeti to Unicode, convert Nepali dates, and check and crop your DV lottery photo. Free, fast and private: everything runs in your browser.',
+    lead: 'Type Nepali with an English keyboard or the familiar Preeti layout, convert Preeti to Unicode, convert Nepali dates, check and crop your DV lottery photo, and run Python and Java code. Free, fast and private: everything runs in your browser.',
   })}
 <section class="wrap">
   <div class="tool-cards">
@@ -522,8 +538,8 @@ export function renderToolsHub(version) {
   <p class="suggest">Need another tool? <a href="/contact-us/">Suggest one</a>. The most requested ideas get built next.</p>
 </section>`;
   return layout({
-    title: `Free Nepali Tools: Typing, Preeti, Date Converter, DV Photo | ${site.name}`,
-    description: 'Free tools: Nepali typing, Preeti to Unicode converter, Nepali keyboard, Nepali date converter, and a DV lottery photo checker and editor.',
+    title: `Free Tools: Nepali Typing, Date Converter, Python & Java Compiler | ${site.name}`,
+    description: 'Free tools: Nepali typing, Preeti to Unicode converter, Nepali keyboard, Nepali date converter, DV lottery photo tool, and online Python and Java compilers.',
     path: '/tools/',
     body,
     version,

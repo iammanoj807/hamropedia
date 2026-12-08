@@ -9,6 +9,7 @@ import { renderMarkdown, extractFaqs } from './src/lib/markdown.js';
 import { readingMinutes, isoDate, rfc822, esc } from './src/lib/util.js';
 import { renderPost, renderBlogIndex, renderCategory, renderNews, renderNeHub } from './src/pages/posts.js';
 import { renderToolsHub, renderRomanized, renderPreeti, renderKeyboard, renderDate, renderDvPhoto, TOOLS } from './src/pages/tools.js';
+import { renderPythonCompiler, renderJavaCompiler } from './src/pages/compilers.js';
 import { renderHome } from './src/pages/home.js';
 import { renderAbout, renderContact, renderPrivacy, renderTerms, render404, renderRedirect } from './src/pages/static.js';
 
@@ -145,6 +146,8 @@ add('/tools/preeti-to-unicode/', renderPreeti(version));
 add('/tools/nepali-keyboard/', renderKeyboard(version));
 add('/tools/nepali-date-converter/', renderDate(version));
 add('/tools/dv-photo-tool/', renderDvPhoto(version));
+add('/tools/python-compiler/', renderPythonCompiler(version));
+add('/tools/java-compiler/', renderJavaCompiler(version));
 
 add('/about-us/', renderAbout(version));
 add('/contact-us/', renderContact(version));

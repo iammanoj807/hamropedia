@@ -27,8 +27,10 @@ engines drop them.
   [English to Nepali typing](https://hamropedia.com/tools/english-to-nepali/),
   [Nepali keyboard](https://hamropedia.com/tools/nepali-keyboard/),
   [Preeti to Unicode converter](https://hamropedia.com/tools/preeti-to-unicode/),
-  [Nepali date converter](https://hamropedia.com/tools/nepali-date-converter/) (BS ↔ AD) and
-  [DV lottery photo tool](https://hamropedia.com/tools/dv-photo-tool/).
+  [Nepali date converter](https://hamropedia.com/tools/nepali-date-converter/) (BS ↔ AD),
+  [DV lottery photo tool](https://hamropedia.com/tools/dv-photo-tool/),
+  [online Python compiler](https://hamropedia.com/tools/python-compiler/) (input, NumPy, pandas, Matplotlib, turtle) and
+  [online Java compiler](https://hamropedia.com/tools/java-compiler/) (Java 21, Scanner input, suggestions).
 
 ## How the site is built
 
@@ -39,6 +41,16 @@ npm install
 npm run dev      # build into dist/ and serve it at http://localhost:4321
 npm test         # unit tests
 npm run verify   # checks every page: links, titles, descriptions, canonicals
+```
+
+The two compilers run code in the reader's browser: Python with [Pyodide](https://pyodide.org/)
+(loaded from jsDelivr) and Java with [CheerpJ](https://cheerpj.com/) (loaded from its own CDN,
+under CheerpJ's free Community licence, which asks for the "Built with CheerpJ" credit shown on
+the page). Two built files are committed and rebuilt only when their source changes:
+
+```bash
+npm run editor         # scripts/editor/entry.js -> public/vendor/codemirror/hp-editor.js (the code editor)
+npm run java-launcher  # src/java-launcher/      -> public/vendor/java/hp-launcher.jar (needs a JDK)
 ```
 
 ## Author

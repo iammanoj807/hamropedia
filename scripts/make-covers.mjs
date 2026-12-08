@@ -134,6 +134,8 @@ const tools = {
   'nepali-keyboard': 'Nepali keyboard: Preeti layout and Romanized',
   'nepali-date-converter': 'Nepali date converter: BS to AD, with calendar',
   'dv-photo-tool': 'DV photo checker and editor: 600×600 under 240 kB',
+  'python-compiler': 'Online Python compiler: input, NumPy, turtle',
+  'java-compiler': 'Online Java compiler: Java 21, Scanner input',
 };
 for (const [slug, title] of Object.entries(tools)) {
   await render(coverSvg({ title, theme: 'tools' }), null, path.join(PUB, 'images/og', `tool-${slug}.jpg`));

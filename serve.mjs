@@ -11,6 +11,7 @@ const TYPES = {
   '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8',
   '.json': 'application/json', '.xml': 'application/xml', '.txt': 'text/plain; charset=utf-8', '.svg': 'image/svg+xml',
   '.png': 'image/png', '.jpg': 'image/jpeg', '.webp': 'image/webp', '.webmanifest': 'application/manifest+json', '.ico': 'image/x-icon',
+  '.jar': 'application/java-archive', '.wasm': 'application/wasm',
 };
 
 http
@@ -24,9 +25,23 @@ http
     }
     // dist/ may be mid-rebuild: never crash on a missing file, just answer.
     const send = (status, f, type) => {
-      const stream = fs.createReadStream(f);
+      // Range requests, as GitHub Pages supports them: the Java compiler reads its jar file in parts.
+      const headers = { 'content-type': type, 'accept-ranges': 'bytes' };
+      let options;
+      const range = status === 200 && /^bytes=(\d*)-(\d*)$/.exec(req.headers.range || '');
+      if (range && (range[1] || range[2])) {
+        const size = fs.statSync(f).size;
+        const start = range[1] === '' ? Math.max(0, size - Number(range[2])) : Number(range[1]);
+        const end = range[1] === '' || range[2] === '' ? size - 1 : Math.min(Number(range[2]), size - 1);
+        if (start > end) { res.writeHead(416, { 'content-range': `bytes */${size}` }).end(); return; }
+        status = 206;
+        headers['content-range'] = `bytes ${start}-${end}/${size}`;
+        headers['content-length'] = end - start + 1;
+        options = { start, end };
+      }
+      const stream = fs.createReadStream(f, options);
       stream.on('error', () => { if (!res.headersSent) res.writeHead(503); res.end('Rebuilding, refresh in a moment.'); });
-      stream.once('open', () => { res.writeHead(status, { 'content-type': type }); stream.pipe(res); });
+      stream.once('open', () => { res.writeHead(status, headers); if (req.method === 'HEAD') { res.end(); stream.destroy(); } else stream.pipe(res); });
     };
     if (!fs.existsSync(file)) {
       send(404, path.join(DIST, '404.html'), TYPES['.html']);

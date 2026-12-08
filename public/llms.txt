@@ -35,6 +35,8 @@
 - [Nepali keyboard (Nepali Unicode Traditional layout, close to Preeti)](https://hamropedia.com/tools/nepali-keyboard/)
 - [Nepali date converter (BS to AD)](https://hamropedia.com/tools/nepali-date-converter/)
 - [DV lottery photo checker and editor: check the photo, crop to 600x600 JPEG under 240 kB, live head-size check](https://hamropedia.com/tools/dv-photo-tool/)
+- [Online Python compiler: Python 3.14 in the browser with live input(), NumPy, pandas, Matplotlib, turtle and a step-by-step view](https://hamropedia.com/tools/python-compiler/)
+- [Online Java compiler: Java 21, 25, 17 or 11 in the browser with Scanner input, suggestions, auto import and several files](https://hamropedia.com/tools/java-compiler/)
 
 ## About
 - [About the author](https://hamropedia.com/about-us/)
