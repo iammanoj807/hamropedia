@@ -33,6 +33,7 @@
 - [Nepali typing: English to Nepali Unicode](https://hamropedia.com/tools/english-to-nepali/)
 - [Preeti to Unicode converter](https://hamropedia.com/tools/preeti-to-unicode/)
 - [Nepali keyboard (Nepali Unicode Traditional layout, close to Preeti)](https://hamropedia.com/tools/nepali-keyboard/)
+- [Nepali typing test and practice: Preeti, Unicode Traditional and English, lessons, timed tests, and a Lok Sewa exam mode marked by the PSC syllabus table](https://hamropedia.com/tools/nepali-typing-test/)
 - [Nepali date converter (BS to AD)](https://hamropedia.com/tools/nepali-date-converter/)
 - [Age calculator (BS and AD)](https://hamropedia.com/tools/age-calculator/)
 - [DV lottery photo checker and editor: check the photo, crop to 600x600 JPEG under 240 kB, live head-size check](https://hamropedia.com/tools/dv-photo-tool/)

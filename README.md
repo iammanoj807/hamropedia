@@ -27,6 +27,7 @@ engines drop them.
   [English to Nepali typing](https://hamropedia.com/tools/english-to-nepali/),
   [Nepali keyboard](https://hamropedia.com/tools/nepali-keyboard/),
   [Preeti to Unicode converter](https://hamropedia.com/tools/preeti-to-unicode/),
+  [Nepali typing test](https://hamropedia.com/tools/nepali-typing-test/) (Preeti, Unicode, English, Lok Sewa exam mode),
   [Nepali date converter](https://hamropedia.com/tools/nepali-date-converter/) (BS ↔ AD),
   [age calculator](https://hamropedia.com/tools/age-calculator/) (BS and AD),
   [DV lottery photo tool](https://hamropedia.com/tools/dv-photo-tool/),

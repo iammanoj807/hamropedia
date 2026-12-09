@@ -132,6 +132,7 @@ const tools = {
   'english-to-nepali': 'English to Nepali typing, free and instant',
   'preeti-to-unicode': 'Preeti to Unicode converter, and Unicode to Preeti',
   'nepali-keyboard': 'Nepali keyboard: Preeti layout and Romanized',
+  'nepali-typing-test': 'Nepali typing test and practice: Preeti, Unicode, English',
   'nepali-date-converter': 'Nepali date converter: BS to AD, with calendar',
   'age-calculator': 'Age calculator: exact age in years, months and days',
   'dv-photo-tool': 'DV photo checker and editor: 600×600 under 240 kB',

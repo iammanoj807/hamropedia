@@ -178,6 +178,7 @@ function footer() {
         <li><a href="/tools/english-to-nepali/">English to Nepali typing</a></li>
         <li><a href="/tools/preeti-to-unicode/">Preeti to Unicode</a></li>
         <li><a href="/tools/nepali-keyboard/">Nepali keyboard</a></li>
+        <li><a href="/tools/nepali-typing-test/">Nepali typing test</a></li>
         <li><a href="/tools/nepali-date-converter/">Nepali date converter</a></li>
         <li><a href="/tools/age-calculator/">Age calculator</a></li>
         <li><a href="/tools/dv-photo-tool/">DV lottery photo tool</a></li>
