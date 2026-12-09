@@ -31,9 +31,24 @@ export const TOOLS = [
   {
     slug: 'nepali-typing-test',
     name: 'Nepali Typing Test',
-    short: 'Typing practice and speed test, Nepali and English',
-    blurb: 'Learn to type and test your speed in Nepali (Preeti or Unicode) and English: lessons from the home row, timed tests, and a Lok Sewa exam mode marked by the syllabus table.',
-    sample: ['5 minutes', '35 words a minute'],
+    short: 'Speed test in Preeti, Unicode or English',
+    blurb: 'Check your typing speed in Nepali (Preeti or Unicode Traditional) or English: 1 to 10 minutes or your own text, with WPM, accuracy and the keys you miss.',
+    sample: ['5 minutes', '35 WPM'],
+    latin: true,
+  },
+  {
+    slug: 'nepali-typing-practice',
+    name: 'Nepali Typing Practice',
+    short: 'Drills from the home row to paragraphs',
+    blurb: 'Learn to type without looking: drills from the home row to full paragraphs in Nepali (Preeti or Unicode) and English, with the next key and finger shown.',
+    sample: ['asdf', 'ब क म ा'],
+  },
+  {
+    slug: 'loksewa-typing-test',
+    name: 'Loksewa Typing Test',
+    short: 'Nayab Subba, Kharidar, Computer Operator',
+    blurb: 'Practise the Lok Sewa typing test for your post: the syllabus text length and 5 minutes, with marks from the official table.',
+    sample: ['200 words, 5 min', '5 / 5 marks'],
     latin: true,
   },
   {
@@ -166,7 +181,7 @@ export function renderRomanized(version) {
 <p>This tool works in any browser, so it is the quickest way to type Nepali on a laptop, a library computer or a phone with no Nepali keyboard installed: type here, then copy into Facebook, WhatsApp, Gmail, Word or Google Docs. To type Nepali directly in every app, add a Nepali keyboard to your phone or computer; the <a href="/nepali-unicode-romanized-typing/">Nepali typing guide</a> shows how on Android, iPhone, Windows, Mac, MS Word and Google Docs.</p>
 <h2>Nepali Unicode, not Preeti</h2>
 <p>This is an English to Nepali converter for Unicode: everything you type here becomes <strong>Nepali Unicode</strong>, real Devanagari letters that work on every device and that Google can search. Old fonts such as <strong>Preeti</strong> only look Nepali on computers that have the font. Already have text in Preeti? Change it with the <a href="/tools/preeti-to-unicode/">Preeti to Unicode converter</a>. Learned to type on the Preeti layout? The <a href="/tools/nepali-keyboard/">Nepali keyboard</a> uses the standard Nepali Unicode Traditional layout, which keeps most Preeti keys.</p>
-<p>To learn the Nepali keys themselves and measure your speed, try the <a href="/tools/nepali-typing-test/">Nepali typing test and practice</a>.</p>
+<p>To learn the Nepali keys themselves, try the <a href="/tools/nepali-typing-practice/">Nepali typing practice</a>; to measure your speed, take the <a href="/tools/nepali-typing-test/">Nepali typing test</a>.</p>
 <p>New to Nepali typing? Read the full guide: <a href="/nepali-unicode-romanized-typing/">how to type in Nepali Unicode on phone and computer</a>. Need to change old Preeti text into Unicode? Use the <a href="/tools/preeti-to-unicode/">Preeti to Unicode converter</a>.</p>`;
 
   const faqs = [
@@ -298,7 +313,7 @@ export function renderKeyboard(version) {
 <li>On a phone, the on-screen keys replace your phone’s keyboard, so you can type Nepali without installing anything. Tap ⇧ for the Shift letters.</li>
 <li>A space finishes each word. While you are still inside a word, backspace removes the last key you pressed.</li>
 </ul>
-<p>Want to learn these keys properly and build speed? The <a href="/tools/nepali-typing-test/">Nepali typing test</a> has lessons from the home row and timed tests on this same layout.</p>
+<p>Want to learn these keys properly? The <a href="/tools/nepali-typing-practice/">Nepali typing practice</a> teaches this same layout from the home row, and the <a href="/tools/nepali-typing-test/">Nepali typing test</a> measures your speed.</p>
 <p>Prefer to type Nepali the way it sounds in English letters (<code>namaste</code> → <span lang="ne">नमस्ते</span>)? Use <a href="/tools/english-to-nepali/">English to Nepali typing</a>. Have text that was typed in the Preeti font? Paste it into the <a href="/tools/preeti-to-unicode/">Preeti to Unicode converter</a>.</p>`;
 
   const faqs = [
@@ -607,7 +622,7 @@ export function renderToolsHub(version) {
   <div class="tool-cards">
     ${TOOLS.map(
       (t, i) => `<a class="tool-card" href="${toolPath(t.slug)}">
-      <span class="tool-num">0${i + 1}</span>
+      <span class="tool-num">${String(i + 1).padStart(2, '0')}</span>
       <h2>${esc(t.name)}</h2>
       <p>${esc(t.blurb)}</p>
       <span class="tool-demo"><code>${esc(t.sample[0])}</code><span aria-hidden="true">→</span><b${t.latin ? '' : ' lang="ne"'}>${esc(t.sample[1])}</b></span>
@@ -619,7 +634,7 @@ export function renderToolsHub(version) {
 </section>`;
   return layout({
     title: `Free Tools: Nepali Typing, Date Converter, Python & Java Compiler | ${site.name}`,
-    description: 'Free tools: Nepali typing, typing test, Preeti to Unicode, Nepali keyboard, date converter, age calculator, DV photo tool, and Python and Java compilers.',
+    description: 'Free tools: Nepali typing, typing test and practice, Loksewa typing, Preeti to Unicode, date converter, age calculator, DV photo, Python and Java.',
     path: '/tools/',
     body,
     version,

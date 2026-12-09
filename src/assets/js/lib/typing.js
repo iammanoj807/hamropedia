@@ -82,7 +82,7 @@ export function keyFace(ch, layout) {
 
 // Touch typing: which finger presses each key. 1 to 4 = left little finger to left index,
 // 5 to 8 = right index to right little finger.
-const FINGER_KEYS = {
+export const FINGER_KEYS = {
   1: '`1qaz', 2: '2wsx', 3: '3edc', 4: '45rtfgvb',
   5: '67yuhjnm', 6: '8ik,', 7: '9ol.', 8: "0-=p[]\\;'/",
 };
@@ -225,4 +225,48 @@ export function buildLessons(layout, wordList) {
     lessons.push({ id: def.id, name: def.name, number: index + 1, newKeys: fresh, wordCount: fits.length, drills: drills.filter((d) => d.length) });
   });
   return lessons;
+}
+
+// ---------------------------------------------------------------------------
+// The full practice course: key lessons, then words, sentences and whole paragraphs.
+
+const group = (list, size) => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, i * size + size));
+const letters = (word) => [...word].length;
+
+/**
+ * Every drill of the practice course for a layout, in order.
+ * Each drill: { number, id, group, name, lines } where a line is a list of words to type.
+ *  - "Keys": the lessons of buildLessons (not for "own": that keyboard's key positions are unknown).
+ *  - "Words": short, common and long words from the word list.
+ *  - "Sentences": one sentence a line, taken in turn from the passages.
+ *  - "Paragraphs": each passage, ten words a line.
+ */
+export function buildCourse(layout, wordList, passages) {
+  const can = (w) => layout === 'own' || layout === 'english' || keysFor(w, layout) !== null;
+  const drills = [];
+  if (layout !== 'own') {
+    for (const l of buildLessons(layout, wordList)) drills.push({ id: l.id, group: 'Keys', name: l.name, lines: l.drills, newKeys: l.newKeys });
+  }
+  // Words: real words only (no digits or symbols), shortest first.
+  const real = [...new Set(wordList)].filter((w) => /^[a-zऀ-ॣ॰-ॿ]+$/.test(w) && can(w));
+  const sets = [
+    ['words-short', 'Short words', real.filter((w) => letters(w) <= 3)],
+    ['words-common', 'Everyday words', real.filter((w) => letters(w) === 4 || letters(w) === 5)],
+    ['words-long', 'Longer words', real.filter((w) => letters(w) >= 6)],
+  ];
+  sets.forEach(([id, name, list], i) => {
+    if (list.length >= 16) drills.push({ id, group: 'Words', name, lines: group(shuffle(list, i + 201).slice(0, 48), 8) });
+  });
+  // Sentences: the first sentence of each passage, then the second of each, and so on.
+  const split = passages.map((p) => p.text.trim().split(/(?<=[।.!?])\s+/).map((t) => t.split(/\s+/)).filter((ws) => ws.length >= 3 && ws.every(can)));
+  const inTurn = [];
+  for (let i = 0; i < Math.max(...split.map((x) => x.length)); i++) for (const list of split) if (list[i]) inTurn.push(list[i]);
+  group(inTurn.slice(0, 36), 6).forEach((lines, i) => {
+    if (lines.length === 6) drills.push({ id: `sentences-${i + 1}`, group: 'Sentences', name: `Sentences, set ${i + 1}`, lines });
+  });
+  for (const p of passages) {
+    const ws = p.text.trim().split(/\s+/).filter(can);
+    drills.push({ id: `paragraph-${p.id}`, group: 'Paragraphs', name: p.title, lines: group(ws, 10) });
+  }
+  return drills.map((d, i) => ({ number: i + 1, ...d }));
 }

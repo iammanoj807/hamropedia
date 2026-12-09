@@ -10,7 +10,7 @@ import { readingMinutes, isoDate, rfc822, esc } from './src/lib/util.js';
 import { renderPost, renderBlogIndex, renderCategory, renderNews, renderNeHub } from './src/pages/posts.js';
 import { renderToolsHub, renderRomanized, renderPreeti, renderKeyboard, renderDate, renderAge, renderDvPhoto, TOOLS } from './src/pages/tools.js';
 import { renderPythonCompiler, renderJavaCompiler } from './src/pages/compilers.js';
-import { renderTypingTest } from './src/pages/typing.js';
+import { renderTypingTest, renderTypingPractice, renderLoksewaTyping } from './src/pages/typing.js';
 import { renderHome } from './src/pages/home.js';
 import { renderAbout, renderContact, renderPrivacy, renderTerms, render404, renderRedirect } from './src/pages/static.js';
 
@@ -146,6 +146,8 @@ add('/tools/english-to-nepali/', renderRomanized(version));
 add('/tools/preeti-to-unicode/', renderPreeti(version));
 add('/tools/nepali-keyboard/', renderKeyboard(version));
 add('/tools/nepali-typing-test/', renderTypingTest(version));
+add('/tools/nepali-typing-practice/', renderTypingPractice(version));
+add('/tools/loksewa-typing-test/', renderLoksewaTyping(version));
 add('/tools/nepali-date-converter/', renderDate(version));
 add('/tools/age-calculator/', renderAge(version));
 add('/tools/dv-photo-tool/', renderDvPhoto(version));

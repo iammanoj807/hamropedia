@@ -1,6 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { keysFor, outputFor, keyInfo, keyFace, score, marksFor, firstWords, buildLessons, LESSON_KEYS, KEY_CHARS } from '../src/assets/js/lib/typing.js';
+import { keysFor, outputFor, keyInfo, keyFace, score, marksFor, firstWords, buildLessons, buildCourse, LESSON_KEYS, KEY_CHARS } from '../src/assets/js/lib/typing.js';
+import { renderTypingTest, renderTypingPractice, renderLoksewaTyping } from '../src/pages/typing.js';
 import { PASSAGES_NE, PASSAGES_EN, WORDS_NE, WORDS_EN, PSC_EXAMS } from '../src/assets/js/lib/typing-data.js';
 
 const words = (text) => text.trim().split(/\s+/);
@@ -155,4 +156,41 @@ test('typing (Lok Sewa): marks at the edges of each band', () => {
   const r = score(typed, 400, 6, 5 * 60000);
   assert.equal(r.cwpm, 36.2);
   assert.equal(marksFor(co.ne.slabs, r.cwpm), 5);
+});
+
+test('typing: the practice course, for every keyboard', () => {
+  const setups = [['english', WORDS_EN, PASSAGES_EN], ['traditional', WORDS_NE, PASSAGES_NE], ['preeti', WORDS_NE, PASSAGES_NE], ['own', WORDS_NE, PASSAGES_NE]];
+  for (const [layout, list, passages] of setups) {
+    const course = buildCourse(layout, list, passages);
+    const ids = course.map((d) => d.id);
+    assert.equal(new Set(ids).size, ids.length, `${layout}: drill ids are unique`);
+    assert.deepEqual(course.map((d) => d.number), course.map((_, i) => i + 1), `${layout}: numbered in order`);
+    assert.deepEqual([...new Set(course.map((d) => d.group))], layout === 'own' ? ['Words', 'Sentences', 'Paragraphs'] : ['Keys', 'Words', 'Sentences', 'Paragraphs']);
+    for (const d of course) {
+      assert.ok(d.lines.length >= 3 && d.lines.every((line) => line.length >= 1), `${layout} ${d.id}: has lines`);
+      if (layout === 'traditional' || layout === 'preeti') {
+        for (const w of d.lines.flat()) assert.ok(keysFor(w, layout), `${layout} ${d.id}: "${w}" cannot be typed`);
+      }
+      if (d.group === 'Words') {
+        for (const w of d.lines.flat()) assert.ok(!/[0-9०-९।.,!?]/.test(w), `${layout} ${d.id}: "${w}" is not a plain word`);
+      }
+    }
+  }
+});
+
+test('typing: each page fixes its own mode, and the pages do not repeat each other', () => {
+  const pages = { test: renderTypingTest('x'), practice: renderTypingPractice('x'), exam: renderLoksewaTyping('x') };
+  const faqs = [];
+  for (const [page, html] of Object.entries(pages)) {
+    assert.match(html, new RegExp(`id="tt" data-page="${page}"`), `${page}: data-page`);
+    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `${page}: one h1`);
+    // The posts' #links must not be element ids, or the browser would jump there instead of the tool.
+    for (const e of PSC_EXAMS) assert.ok(!html.includes(`id="${e.id}"`), `${page}: no element id ${e.id}`);
+    for (const [, q] of html.matchAll(/"name":"([^"]+)","acceptedAnswer"/g)) faqs.push(q);
+  }
+  assert.ok(faqs.length >= 18, `found ${faqs.length} FAQ questions`);
+  assert.equal(new Set(faqs).size, faqs.length, 'no FAQ question appears on two pages');
+  assert.ok(!pages.test.includes('data-testmode="timed"') === false);
+  assert.ok(!pages.practice.includes('data-testmode'), 'the practice page has no test-mode switch');
+  assert.ok(pages.exam.includes('href="#nayab-subba"') && pages.exam.includes('href="#kharidar"') && pages.exam.includes('href="#computer-operator"'));
 });

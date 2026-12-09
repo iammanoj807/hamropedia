@@ -106,7 +106,7 @@ export function renderPrivacy(version) {
 <ul>
 <li><strong>No accounts.</strong> You can read everything without signing up, and we don’t ask for your name or email.</li>
 <li><strong>If you email us,</strong> we receive the information you choose to send and use it only to reply.</li>
-<li><strong>The tools</strong> (typing, typing test, Nepali keyboard, date converter, age calculator, photo tool, Python and Java compilers) run in your browser. The text, dates, photos and code you enter are not sent to us.</li>
+<li><strong>The tools</strong> (typing, typing test and practice, Loksewa typing test, Nepali keyboard, date converter, age calculator, photo tool, Python and Java compilers) run in your browser. The text, dates, photos and code you enter are not sent to us.</li>
 <li><strong>The compilers</strong> download the software that runs your code from two outside services, which receive your IP address when the files download: Python (Pyodide) and its libraries from the jsDelivr network (<a href="https://www.jsdelivr.com/terms/privacy-policy" target="_blank" rel="noopener">jsDelivr privacy policy</a>), and Java (CheerpJ) from Leaning Technologies (<a href="https://cheerpj.com/" target="_blank" rel="noopener">cheerpj.com</a>). A Python package that is not built in is downloaded from PyPI, the Python package index. Your code itself is not sent to any of them.</li>
 <li><strong>Hosting:</strong> the site is hosted on GitHub Pages. GitHub may log technical information such as your IP address to run and secure the service; see the <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement" target="_blank" rel="noopener">GitHub Privacy Statement</a>.</li>
 <li><strong>Fonts:</strong> fonts are loaded from Google Fonts, which receives your IP address when the font files download; see <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google’s privacy policy</a>.</li>
@@ -117,7 +117,7 @@ ${supportUrl ? `<li><strong>Support:</strong> the “Buy me a coffee” buttons 
 <p>Cookies and browser storage are small pieces of data saved on your device. Hamropedia uses your browser’s local storage for:</p>
 <ul>
 <li><strong>dark mode</strong>, if you switch it on;</li>
-<li>the <strong>last text or code you typed in a tool</strong>, and your <strong>typing test results and lesson progress</strong>, so they are still there when you come back.</li>
+<li>the <strong>last text or code you typed in a tool</strong>, and your <strong>typing results and drill progress</strong>, so they are still there when you come back.</li>
 </ul>
 <p>These stay on your device and are not sent to us. Google and its partners may also set cookies for advertising, as described below.</p>
 

@@ -1228,6 +1228,7 @@ html.cx-lock { overflow: hidden; }
 .tt-stats div { min-width: 74px; padding: 6px 12px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border); text-align: center; }
 .tt-stats dt { font-size: .72rem; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .tt-stats dd { margin: 0; font: 700 1.25rem var(--font-mono); color: var(--text); }
+.tt-stats dd small { font-size: .75em; font-weight: 500; color: var(--muted); }
 .tt-text { height: 9.6em; overflow-y: auto; padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border-2); background: var(--bg); font-size: 1.45rem; line-height: 2.1; color: var(--text-2); cursor: text; scroll-behavior: smooth; }
 .tt-text[lang='en'] { font: 400 1.25rem/2 var(--font-mono); }
 .tt-w { padding: 2px 3px; border-radius: 5px; }
@@ -1287,4 +1288,49 @@ html.cx-lock { overflow: hidden; }
   .tt-entry { flex-wrap: wrap; }
   .tt-entry input { flex-basis: 100%; }
   .prose .tt-two { grid-template-columns: 1fr; }
+}
+
+/* Typing: links between the three typing pages */
+.tt-pages { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; font-size: .92rem; }
+.tt-pages a, .tt-pages span { padding: 5px 12px; border-radius: 999px; border: 1px solid var(--border); text-decoration: none; color: var(--text-2); }
+.tt-pages a:hover { border-color: var(--accent); color: var(--accent); }
+.tt-pages [aria-current] { background: var(--accent-soft); border-color: var(--accent); color: var(--text); font-weight: 700; }
+/* Typing: the drill screen (practice page): the line being typed, large, and the next line under it */
+.tt-text.is-lines { height: auto; min-height: 7.2em; overflow: hidden; padding: 18px 20px; cursor: text; }
+.tt-line { display: none; }
+.tt-line.is-cur { display: block; font-size: 1.9rem; line-height: 1.9; color: var(--text); }
+.tt-line.is-next { display: block; font-size: 1.35rem; line-height: 1.8; opacity: .5; margin-top: 6px; }
+.tt-text[lang='en'] .tt-line.is-cur { font-size: 1.55rem; }
+.tt-text[lang='en'] .tt-line.is-next { font-size: 1.15rem; }
+.tt-drill-pick { flex: 1 1 280px; }
+.tt-progress { display: grid; gap: 6px; min-width: 200px; flex: 1 1 200px; }
+.tt-bar-fill { display: block; height: 8px; border-radius: 999px; background: linear-gradient(90deg, var(--green) var(--done), var(--border) var(--done)); }
+/* Typing: finger colours legend */
+.tt-legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 10px; margin: 4px 0 0; font-size: .8rem; color: var(--muted); }
+.tt-legend span { padding: 2px 8px; border-radius: 6px; border: 1px solid var(--border); }
+.tt-legend [data-f='1'] { background: color-mix(in srgb, var(--violet) 9%, var(--surface)); }
+.tt-legend [data-f='2'] { background: color-mix(in srgb, var(--teal) 10%, var(--surface)); }
+.tt-legend [data-f='3'] { background: color-mix(in srgb, var(--green) 10%, var(--surface)); }
+.tt-legend [data-f='4'] { background: color-mix(in srgb, var(--amber) 12%, var(--surface)); }
+/* Typing: full screen */
+.tt.is-full { position: fixed; inset: 0; z-index: 2000; margin: 0; border: 0; border-radius: 0; overflow-y: auto; height: 100vh; height: 100dvh; padding: clamp(14px, 3vw, 32px) max(16px, calc((100vw - 1040px) / 2)); }
+.tt.is-full .tt-pages, .tt.is-full .tt-history { display: none; }
+.tt.is-full .tt-text:not(.is-lines) { height: 12em; }
+.tt.is-full .tt-line.is-cur { font-size: 2.3rem; }
+.tt.is-full .tt-text[lang='en'] .tt-line.is-cur { font-size: 1.9rem; }
+@media (max-width: 700px) {
+  .tt-line.is-cur { font-size: 1.5rem; }
+  .tt-line.is-next { font-size: 1.1rem; }
+  .tt.is-full .tt-line.is-cur { font-size: 1.6rem; }
+  /* Five small figures in one row. */
+  .tt-stats { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); width: 100%; gap: 4px; }
+  .tt-stats div { min-width: 0; padding: 4px 2px; }
+  .tt-stats dt { font-size: .6rem; letter-spacing: .02em; }
+  .tt-stats dd { font-size: 1rem; }
+  .tt-stats dd small { display: none; }
+  /* On a phone its own keyboard takes the bottom of the screen: keep the text and box at the top. */
+  .tt.is-full .tt-kb, .tt.is-full .tt-kb-switch, .tt.is-full .tt-options, .tt.is-full .tt-top, .tt.is-full #tt-own-note { display: none !important; }
+  .tt.is-full { padding-top: 10px; }
+  .tt.is-full .tt-bar { margin-bottom: 6px; }
+  .tt.is-full .tt-text.is-lines { padding: 10px 14px; min-height: 0; }
 }
